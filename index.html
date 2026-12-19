@@ -52,6 +52,17 @@ h2{font-size:1.05rem;line-height:1.4;margin:0 0 10px}
 .food li{margin-bottom:4px;font-size:.95rem}
 .food .eq{font-weight:700}
 .food a{display:inline-block;margin-top:4px;color:var(--accent);font-weight:700}
+.rate{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:16px;text-align:center}
+.rate h2{margin:0 0 4px}
+.rate p{margin:0 0 12px;color:var(--muted);font-size:.9rem}
+.faces{display:flex;justify-content:space-between;gap:6px}
+.face{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;margin:0;width:auto;padding:8px 2px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);cursor:pointer;line-height:1.3}
+.face .e{font-size:2rem;line-height:1.2}
+.face .t{font-size:.7rem;color:var(--muted)}
+.face[aria-pressed="true"]{border-color:var(--accent);background:var(--result)}
+.face:disabled{cursor:default;opacity:.55}
+.face[aria-pressed="true"]:disabled{opacity:1}
+.thanks{margin:12px 0 0;font-weight:500;min-height:1.4em}
 .ex{background:var(--result);border-radius:10px;padding:12px 14px;margin:0 0 10px}
 .ex p{margin:0 0 4px}
 .ex .fine,.food .fine{font-size:.85rem;color:var(--muted);margin:6px 0 0}
@@ -70,7 +81,9 @@ dt{color:var(--muted)} dd{margin:0;font-weight:700;text-align:right}
 .tech h3{font-size:1rem;margin:14px 0 6px;color:var(--ink)}
 .tech ol{margin:0;padding-left:20px}
 .tech li{margin-bottom:6px}
+.foot{margin-top:18px;font-size:.8rem;color:var(--muted);text-align:center}
 </style>
+<script data-goatcounter="https://rungrada-in.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <main>
@@ -129,6 +142,19 @@ dt{color:var(--muted)} dd{margin:0;font-weight:700;text-align:right}
       <p style="margin:0">ตัวเลขนี้เป็นเพียงค่าประมาณ หากท่านมีโรคไตหรือมีโรคประจำตัวอื่นที่ต้องระวังการกินโปรตีน ควรปรึกษาแพทย์หรือนักกำหนดอาหารเพิ่มเติม</p>
     </div>
 
+    <div class="rate">
+      <h2>ข้อมูลนี้ช่วยคุณได้แค่ไหน</h2>
+      <p>กดเลือกหน้าที่ตรงกับความรู้สึกของคุณ</p>
+      <div class="faces" role="group" aria-label="ให้คะแนนความพึงพอใจ 1 ถึง 5">
+        <button type="button" class="face" data-score="1" aria-pressed="false" aria-label="1 คะแนน แย่มาก"><span class="e">😠</span><span class="t">แย่มาก</span></button>
+        <button type="button" class="face" data-score="2" aria-pressed="false" aria-label="2 คะแนน ไม่ค่อยดี"><span class="e">🙁</span><span class="t">ไม่ค่อยดี</span></button>
+        <button type="button" class="face" data-score="3" aria-pressed="false" aria-label="3 คะแนน เฉยๆ"><span class="e">😐</span><span class="t">เฉยๆ</span></button>
+        <button type="button" class="face" data-score="4" aria-pressed="false" aria-label="4 คะแนน ดี"><span class="e">🙂</span><span class="t">ดี</span></button>
+        <button type="button" class="face" data-score="5" aria-pressed="false" aria-label="5 คะแนน ดีมาก"><span class="e">😄</span><span class="t">ดีมาก</span></button>
+      </div>
+      <div class="thanks" id="thanks" aria-live="polite"></div>
+    </div>
+
     <details>
       <summary>ดูวิธีคำนวณและเอกสารอ้างอิง (สำหรับบุคลากรทางการแพทย์)</summary>
       <dl id="detail"></dl>
@@ -149,6 +175,7 @@ dt{color:var(--muted)} dd{margin:0;font-weight:700;text-align:right}
       </div>
     </details>
   </div>
+  <p class="foot">เว็บนี้นับจำนวนผู้เข้าชมและคะแนนความพึงพอใจ โดยไม่เก็บข้อมูลส่วนบุคคล และไม่เก็บส่วนสูงหรือน้ำหนักที่กรอก</p>
 </main>
 
 <script>
@@ -201,7 +228,26 @@ function calc(){
   document.getElementById('exraw').textContent = Math.max(5, Math.round(40*n/5)*5);
   document.getElementById('detail').innerHTML = rows;
   out.style.display = 'block';
+  resetRate();
+  track('calculate', 'Calculate');
 }
+
+function track(path, title){
+  try{ if(window.goatcounter && window.goatcounter.count){ window.goatcounter.count({path:path, title:title, event:true}); } }catch(e){}
+}
+var faces = document.querySelectorAll('.face');
+function resetRate(){
+  faces.forEach(function(b){ b.disabled = false; b.setAttribute('aria-pressed','false'); });
+  document.getElementById('thanks').textContent = '';
+}
+faces.forEach(function(b){
+  b.addEventListener('click', function(){
+    var s = b.getAttribute('data-score');
+    faces.forEach(function(x){ x.disabled = true; x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    document.getElementById('thanks').textContent = 'ขอบคุณสำหรับความคิดเห็น';
+    track('rating-' + s, 'Rating ' + s);
+  });
+});
 
 document.getElementById('go').addEventListener('click', calc);
 ['h','w'].forEach(function(id){
