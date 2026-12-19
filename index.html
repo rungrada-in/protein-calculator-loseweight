@@ -52,6 +52,12 @@ h2{font-size:1.05rem;line-height:1.4;margin:0 0 10px}
 .food li{margin-bottom:4px;font-size:.95rem}
 .food .eq{font-weight:700}
 .food a{display:inline-block;margin-top:4px;color:var(--accent);font-weight:700}
+.ex{background:var(--result);border-radius:10px;padding:12px 14px;margin:0 0 10px}
+.ex p{margin:0 0 4px}
+.ex .fine,.food .fine{font-size:.85rem;color:var(--muted);margin:6px 0 0}
+.food details{border:0;background:none;padding:0;margin:0 0 10px;font-size:.92rem}
+.food summary{padding:6px 0;color:var(--accent);font-weight:500}
+.food details[open] summary{border-bottom:0;margin-bottom:0}
 .notice{background:var(--notice);color:var(--notice-ink);border-radius:12px;padding:16px 18px;margin-bottom:16px}
 details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 18px;font-size:.92rem}
 summary{cursor:pointer;padding:14px 0;font-weight:500}
@@ -106,6 +112,15 @@ dt{color:var(--muted)} dd{margin:0;font-weight:700;text-align:right}
       <h2>โปรตีนมีในอาหารอะไรบ้าง</h2>
       <p>ไข่ เนื้อสัตว์ ปลา เต้าหู้ และนม</p>
       <p class="eq">ไข่ 1 ฟอง หรือเนื้อสัตว์สุก 2 ช้อนกินข้าว ได้โปรตีนประมาณ 7 กรัม</p>
+      <div class="ex">
+        <p><b>ตัวอย่างต่อมื้อ</b> (โปรตีนมื้อละประมาณ <span id="exmeal"></span> กรัม)</p>
+        <p>เนื้อสัตว์สุก <b><span id="exspoon"></span> ช้อนกินข้าว</b></p>
+      </div>
+      <details>
+        <summary>สำหรับคนที่ชั่งอาหาร (บอกเป็นกรัม)</summary>
+        <p>ต่อมื้อ: เนื้อสัตว์สุกประมาณ <b id="excook"></b> กรัม หรือเนื้อสัตว์ดิบ (ก่อนปรุง) ประมาณ <b id="exraw"></b> กรัม</p>
+        <p class="fine">เนื้อสัตว์ 1 ส่วน = เนื้อสุก 30 กรัม (ดิบ 40 กรัม) = 2 ช้อนกินข้าว = ไข่ 1 ฟอง = โปรตีน 7 กรัม</p>
+      </details>
       <p>ถ้ากินในมื้อหลักได้ไม่พอ ให้กินมื้อเล็กเสริมระหว่างวันได้</p>
       <a href="https://www.siphhospital.com/th/news/article/share/food-exchange-for-diabetes" target="_blank" rel="noopener">ดูตารางอาหารแลกเปลี่ยนเพิ่มเติม (รพ.ศิริราช ปิยมหาราชการุณย์)</a>
     </div>
@@ -130,7 +145,7 @@ dt{color:var(--muted)} dd{margin:0;font-weight:700;text-align:right}
           <li>Kokura Y, Ueshima J, Saino Y, Maeda K. Enhanced protein intake on maintaining muscle mass, strength, and physical function in adults with overweight/obesity: A systematic review and meta-analysis. Clin Nutr ESPEN. 2024;63:417–426. doi:10.1016/j.clnesp.2024.06.030 (โปรตีนที่เพิ่มขึ้นช่วยลดการสูญเสียมวลกล้ามเนื้อขณะลดน้ำหนัก แต่ไม่ได้ช่วยด้านความแข็งแรงและสมรรถภาพทางกายอย่างมีนัยสำคัญ)</li>
           <li>โรงพยาบาลศิริราช ปิยมหาราชการุณย์. อาหารแลกเปลี่ยน สำหรับผู้เป็นเบาหวาน. https://www.siphhospital.com/th/news/article/share/food-exchange-for-diabetes (เนื้อสัตว์ 1 ส่วน = เนื้อสุก 30 กรัม หรือ 2 ช้อนกินข้าว ให้โปรตีน 7 กรัม ไข่ไก่ 1 ฟองจัดเป็น 1 ส่วน)</li>
         </ol>
-        <p style="margin:8px 0 0">หมายเหตุ: ข้อ 2–3 ใช้อ้างอิงเฉพาะสูตร Adjusted BW (บริบทผู้ป่วยวิกฤต) ไม่ใช่ผู้ป่วยนอก ตัวเลข 1.2 ก./กก. เป็นขอบล่างของช่วงในข้อ 5 ซึ่งยังไม่ชัดเจนว่าควรอิงน้ำหนักแบบใด และหลักฐานส่วนใหญ่ไม่ได้มาจากการศึกษาเฉพาะ GLP-1 RA ส่วนสูตร IBW = BMI 22.9 × ส่วนสูง² เป็นการนำเกณฑ์ BMI ของชาวเอเชียมาใช้ ไม่ใช่สูตรที่แนวทางใดกำหนดไว้โดยตรง</p>
+        <p style="margin:8px 0 0">หมายเหตุ: ข้อ 2–3 ใช้อ้างอิงเฉพาะสูตร Adjusted BW (บริบทผู้ป่วยวิกฤต) ไม่ใช่ผู้ป่วยนอก ตัวเลข 1.2 ก./กก. เป็นขอบล่างของช่วงในข้อ 5 ซึ่งยังไม่ชัดเจนว่าควรอิงน้ำหนักแบบใด และหลักฐานส่วนใหญ่ไม่ได้มาจากการศึกษาเฉพาะ GLP-1 RA ส่วนสูตร IBW = BMI 22.9 × ส่วนสูง² เป็นการนำเกณฑ์ BMI ของชาวเอเชียมาใช้ ไม่ใช่สูตรที่แนวทางใดกำหนดไว้โดยตรง ตัวเลขน้ำหนักเนื้อสัตว์ 1 ส่วน (สุก 30 กรัม ดิบ 40 กรัม ปลา หมู ไก่เท่ากัน) ใช้ตามตารางอาหารแลกเปลี่ยนของหน่วยงานผู้ใช้</p>
       </div>
     </details>
   </div>
@@ -178,6 +193,12 @@ function calc(){
   var prot = base*factor;
   document.getElementById('prot').textContent = Math.round(prot);
   document.getElementById('meal').textContent = 'ถ้ากิน 3 มื้อ กินมื้อละประมาณ ' + Math.round(prot/3) + ' กรัม';
+  var n = prot/21; // จำนวนส่วนเนื้อสัตว์ต่อมื้อ (1 ส่วน = โปรตีน 7 กรัม, 3 มื้อ)
+  var lo = Math.max(1, Math.floor(2*n)), hi = Math.max(1, Math.ceil(2*n));
+  document.getElementById('exmeal').textContent = Math.round(prot/3);
+  document.getElementById('exspoon').textContent = (lo === hi) ? lo : (lo + '–' + hi);
+  document.getElementById('excook').textContent = Math.max(5, Math.round(30*n/5)*5);
+  document.getElementById('exraw').textContent = Math.max(5, Math.round(40*n/5)*5);
   document.getElementById('detail').innerHTML = rows;
   out.style.display = 'block';
 }
